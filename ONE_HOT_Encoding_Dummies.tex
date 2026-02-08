@@ -1,0 +1,2309 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Keep aspect ratio if custom image width or height is specified
+    \setkeys{Gin}{keepaspectratio}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \IfFileExists{alphabeta.sty}{
+              \usepackage{alphabeta}
+          }{
+              \usepackage[mathletters]{ucs}
+              \usepackage[utf8x]{inputenc}
+          }
+    \else
+        \usepackage{fontspec}
+        \usepackage{unicode-math}
+    \fi
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \makeatletter
+    \newsavebox\pandoc@box
+    \newcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      % scaling factors for width and height
+      \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+      % select the smaller of both
+      \ifdim\@tempb\p@<\@tempa\p@
+        \let\@tempa\@tempb
+      \fi
+      % scaling accordingly (\@tempa < 1)
+      \ifdim\@tempa\p@<\p@
+        \scalebox{\@tempa}{\usebox\pandoc@box}%
+      % scaling not needed, use as it is
+      \else
+        \usebox{\pandoc@box}%
+      \fi
+    }
+    \makeatother
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{ONE\_HOT\_Encoding\_Dummies}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@ges}{\let\PY@bf=\textbf\let\PY@it=\textit}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    \maketitle
+    
+    
+
+    
+    \hypertarget{categorical-variable-encoding}{%
+\section{categorical variable
+encoding}\label{categorical-variable-encoding}}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{2}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{pandas}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{pd}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{8}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{tips\PYZus{}df}\PY{o}{=}\PY{n}{pd}\PY{o}{.}\PY{n}{read\PYZus{}csv}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{/Users/pritamkumarsaha/Downloads/tips.csv}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{tips\PYZus{}df}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{8}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+     total\_bill   tip     sex smoker   day    time  size
+0         20.69  2.45  Female     No   Sat  Dinner     4
+1         17.78  3.27    Male     No   Sat  Dinner     2
+2         24.06  3.60    Male     No   Sat  Dinner     3
+3         16.31  2.00    Male     No   Sat  Dinner     3
+4         16.93  3.07  Female     No   Sat  Dinner     3
+..          {\ldots}   {\ldots}     {\ldots}    {\ldots}   {\ldots}     {\ldots}   {\ldots}
+206       29.03  5.92    Male     No   Sat  Dinner     3
+207       27.18  2.00  Female    Yes   Sat  Dinner     2
+208       22.67  2.00    Male    Yes   Sat  Dinner     2
+209       17.82  1.75    Male     No   Sat  Dinner     2
+210       18.78  3.00  Female     No  Thur  Dinner     2
+
+[211 rows x 7 columns]
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{9}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{dummy\PYZus{}df}\PY{o}{=}\PY{n}{pd}\PY{o}{.}\PY{n}{get\PYZus{}dummies}\PY{p}{(}\PY{n}{tips\PYZus{}df}\PY{p}{)}
+\PY{n}{dummy\PYZus{}df}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{9}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+     total\_bill   tip  size  sex\_Female  sex\_Male  smoker\_No  smoker\_Yes  \textbackslash{}
+0         20.69  2.45     4        True     False       True       False
+1         17.78  3.27     2       False      True       True       False
+2         24.06  3.60     3       False      True       True       False
+3         16.31  2.00     3       False      True       True       False
+4         16.93  3.07     3        True     False       True       False
+..          {\ldots}   {\ldots}   {\ldots}         {\ldots}       {\ldots}        {\ldots}         {\ldots}
+206       29.03  5.92     3       False      True       True       False
+207       27.18  2.00     2        True     False      False        True
+208       22.67  2.00     2       False      True      False        True
+209       17.82  1.75     2       False      True       True       False
+210       18.78  3.00     2        True     False       True       False
+
+     day\_Fri  day\_Sat  day\_Sun  day\_Thur  time\_Dinner  time\_Lunch
+0      False     True    False     False         True       False
+1      False     True    False     False         True       False
+2      False     True    False     False         True       False
+3      False     True    False     False         True       False
+4      False     True    False     False         True       False
+..       {\ldots}      {\ldots}      {\ldots}       {\ldots}          {\ldots}         {\ldots}
+206    False     True    False     False         True       False
+207    False     True    False     False         True       False
+208    False     True    False     False         True       False
+209    False     True    False     False         True       False
+210    False    False    False      True         True       False
+
+[211 rows x 13 columns]
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{11}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{pd}\PY{o}{.}\PY{n}{get\PYZus{}dummies}\PY{p}{(}\PY{n}{tips\PYZus{}df}\PY{p}{,}\PY{n}{drop\PYZus{}first}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{11}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+     total\_bill   tip  size  sex\_Male  smoker\_Yes  day\_Sat  day\_Sun  day\_Thur  \textbackslash{}
+0         20.69  2.45     4     False       False     True    False     False
+1         17.78  3.27     2      True       False     True    False     False
+2         24.06  3.60     3      True       False     True    False     False
+3         16.31  2.00     3      True       False     True    False     False
+4         16.93  3.07     3     False       False     True    False     False
+..          {\ldots}   {\ldots}   {\ldots}       {\ldots}         {\ldots}      {\ldots}      {\ldots}       {\ldots}
+206       29.03  5.92     3      True       False     True    False     False
+207       27.18  2.00     2     False        True     True    False     False
+208       22.67  2.00     2      True        True     True    False     False
+209       17.82  1.75     2      True       False     True    False     False
+210       18.78  3.00     2     False       False    False    False      True
+
+     time\_Lunch
+0         False
+1         False
+2         False
+3         False
+4         False
+..          {\ldots}
+206       False
+207       False
+208       False
+209       False
+210       False
+
+[211 rows x 9 columns]
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{one-hot-encoding-with-scikit-learn}{%
+\section{one hot encoding with
+scikit-learn}\label{one-hot-encoding-with-scikit-learn}}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{13}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{OneHotEncoder}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{15}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{oh\PYZus{}enc} \PY{o}{=} \PY{n}{OneHotEncoder}\PY{p}{(}\PY{n}{sparse\PYZus{}output} \PY{o}{=} \PY{k+kc}{False}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{16}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{oh\PYZus{}enc\PYZus{}arr} \PY{o}{=} \PY{n}{oh\PYZus{}enc}\PY{o}{.}\PY{n}{fit\PYZus{}transform}\PY{p}{(}\PY{n}{tips\PYZus{}df}\PY{p}{[}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sex}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{smoker}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{day}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{time}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{]}\PY{p}{)}
+\PY{n}{oh\PYZus{}enc\PYZus{}arr}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{16}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+array([[1., 0., 1., {\ldots}, 0., 1., 0.],
+       [0., 1., 1., {\ldots}, 0., 1., 0.],
+       [0., 1., 1., {\ldots}, 0., 1., 0.],
+       {\ldots},
+       [0., 1., 0., {\ldots}, 0., 1., 0.],
+       [0., 1., 1., {\ldots}, 0., 1., 0.],
+       [1., 0., 1., {\ldots}, 1., 1., 0.]])
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{17}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{dummy\PYZus{}df}\PY{o}{.}\PY{n}{keys}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{17}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+Index(['total\_bill', 'tip', 'size', 'sex\_Female', 'sex\_Male', 'smoker\_No',
+       'smoker\_Yes', 'day\_Fri', 'day\_Sat', 'day\_Sun', 'day\_Thur',
+       'time\_Dinner', 'time\_Lunch'],
+      dtype='object')
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{20}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{oh\PYZus{}enc\PYZus{}\PYZus{}df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{oh\PYZus{}enc\PYZus{}arr}\PY{p}{,}\PY{n}{columns} \PY{o}{=} \PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sex\PYZus{}Female}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{sex\PYZus{}Male}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{smoker\PYZus{}No}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+       \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{smoker\PYZus{}Yes}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{day\PYZus{}Fri}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{day\PYZus{}Sat}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{day\PYZus{}Sun}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{day\PYZus{}Thur}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+       \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{time\PYZus{}Dinner}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{time\PYZus{}Lunch}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+\PY{n}{oh\PYZus{}enc\PYZus{}\PYZus{}df}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{20}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+     sex\_Female  sex\_Male  smoker\_No  smoker\_Yes  day\_Fri  day\_Sat  day\_Sun  \textbackslash{}
+0           1.0       0.0        1.0         0.0      0.0      1.0      0.0
+1           0.0       1.0        1.0         0.0      0.0      1.0      0.0
+2           0.0       1.0        1.0         0.0      0.0      1.0      0.0
+3           0.0       1.0        1.0         0.0      0.0      1.0      0.0
+4           1.0       0.0        1.0         0.0      0.0      1.0      0.0
+..          {\ldots}       {\ldots}        {\ldots}         {\ldots}      {\ldots}      {\ldots}      {\ldots}
+206         0.0       1.0        1.0         0.0      0.0      1.0      0.0
+207         1.0       0.0        0.0         1.0      0.0      1.0      0.0
+208         0.0       1.0        0.0         1.0      0.0      1.0      0.0
+209         0.0       1.0        1.0         0.0      0.0      1.0      0.0
+210         1.0       0.0        1.0         0.0      0.0      0.0      0.0
+
+     day\_Thur  time\_Dinner  time\_Lunch
+0         0.0          1.0         0.0
+1         0.0          1.0         0.0
+2         0.0          1.0         0.0
+3         0.0          1.0         0.0
+4         0.0          1.0         0.0
+..        {\ldots}          {\ldots}         {\ldots}
+206       0.0          1.0         0.0
+207       0.0          1.0         0.0
+208       0.0          1.0         0.0
+209       0.0          1.0         0.0
+210       1.0          1.0         0.0
+
+[211 rows x 10 columns]
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{part-2}{%
+\section{Part 2}\label{part-2}}
+
+    \hypertarget{lable-encoding-ordinal-encoding}{%
+\section{Lable encoding \& ordinal
+encoding}\label{lable-encoding-ordinal-encoding}}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{23}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{pandas}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{pd}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{sklearn}\PY{n+nn}{.}\PY{n+nn}{preprocessing}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{LabelEncoder}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{25}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{pd}\PY{o}{.}\PY{n}{set\PYZus{}option}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{display.max\PYZus{}rows}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{k+kc}{None}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{28}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{df}\PY{o}{=}\PY{n}{pd}\PY{o}{.}\PY{n}{read\PYZus{}csv}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{/Users/pritamkumarsaha/Downloads/Python Datasets/House\PYZus{}price\PYZus{}pred/train.csv}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{df}\PY{o}{.}\PY{n}{head}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{28}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+   Id  MSSubClass MSZoning  LotFrontage  LotArea Street Alley LotShape  \textbackslash{}
+0   1          60       RL         65.0     8450   Pave   NaN      Reg
+1   2          20       RL         80.0     9600   Pave   NaN      Reg
+2   3          60       RL         68.0    11250   Pave   NaN      IR1
+3   4          70       RL         60.0     9550   Pave   NaN      IR1
+4   5          60       RL         84.0    14260   Pave   NaN      IR1
+
+  LandContour Utilities  {\ldots} PoolArea PoolQC Fence MiscFeature MiscVal MoSold  \textbackslash{}
+0         Lvl    AllPub  {\ldots}        0    NaN   NaN         NaN       0      2
+1         Lvl    AllPub  {\ldots}        0    NaN   NaN         NaN       0      5
+2         Lvl    AllPub  {\ldots}        0    NaN   NaN         NaN       0      9
+3         Lvl    AllPub  {\ldots}        0    NaN   NaN         NaN       0      2
+4         Lvl    AllPub  {\ldots}        0    NaN   NaN         NaN       0     12
+
+  YrSold  SaleType  SaleCondition  SalePrice
+0   2008        WD         Normal     208500
+1   2007        WD         Normal     181500
+2   2008        WD         Normal     223500
+3   2006        WD        Abnorml     140000
+4   2008        WD         Normal     250000
+
+[5 rows x 81 columns]
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{31}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{df2} \PY{o}{=} \PY{n}{df}\PY{p}{[}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{KitchenQual}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{BldgType}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{]}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{32}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{le} \PY{o}{=} \PY{n}{LabelEncoder}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{35}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{le}\PY{o}{.}\PY{n}{fit\PYZus{}transform}\PY{p}{(}\PY{n}{df2}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{BldgType}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{35}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+array([0, 0, 0, {\ldots}, 0, 0, 0])
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{36}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{df2}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{BldgType\PYZus{}L\PYZus{}enc}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{=}\PY{n}{le}\PY{o}{.}\PY{n}{fit\PYZus{}transform}\PY{p}{(}\PY{n}{df2}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{BldgType}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/var/folders/ng/t78wh5ds6n1cgnn3jyfv3t\_80000gn/T/ipykernel\_2037/3610126234.py:1:
+SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row\_indexer,col\_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-
+docs/stable/user\_guide/indexing.html\#returning-a-view-versus-a-copy
+  df2["BldgType\_L\_enc"]=le.fit\_transform(df2["BldgType"])
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{38}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{df}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{BldgType}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{value\PYZus{}counts}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{38}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+BldgType
+1Fam      1220
+TwnhsE     114
+Duplex      52
+Twnhs       43
+2fmCon      31
+Name: count, dtype: int64
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{39}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{df}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{KitchenQual}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{value\PYZus{}counts}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{39}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+KitchenQual
+TA    735
+Gd    586
+Ex    100
+Fa     39
+Name: count, dtype: int64
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{40}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{} KitchenQual : kitchen quality}
+\PY{l+s+sd}{Ex Excellent}
+\PY{l+s+sd}{Gd Good}
+\PY{l+s+sd}{TA Typical / Average}
+\PY{l+s+sd}{Fg Fair}
+\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{40}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+' KitchenQual : kitchen quality\textbackslash{}nEx Excellent\textbackslash{}nGd Good\textbackslash{}nTA Typical / Average\textbackslash{}nFg
+Fair\textbackslash{}n'
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{45}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{order\PYZus{}Label} \PY{o}{=} \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Ex}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:}\PY{l+m+mi}{4}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Gd}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:}\PY{l+m+mi}{3}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{TA}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:}\PY{l+m+mi}{2}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{FA}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:}\PY{l+m+mi}{1}\PY{p}{\PYZcb{}}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{46}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{df2}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{KitchenQual\PYZus{}org\PYZus{}enc}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{=}\PY{n}{df2}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{KitchenQual}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{map}\PY{p}{(}\PY{n}{order\PYZus{}Label}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/var/folders/ng/t78wh5ds6n1cgnn3jyfv3t\_80000gn/T/ipykernel\_2037/3203552705.py:1:
+SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row\_indexer,col\_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-
+docs/stable/user\_guide/indexing.html\#returning-a-view-versus-a-copy
+  df2["KitchenQual\_org\_enc"]=df2["KitchenQual"].map(order\_Label)
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{47}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{df2}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{47}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+     KitchenQual BldgType  BldgType\_L\_enc  KitchenQual\_org\_enc
+0             Gd     1Fam               0                  3.0
+1             TA     1Fam               0                  2.0
+2             Gd     1Fam               0                  3.0
+3             Gd     1Fam               0                  3.0
+4             Gd     1Fam               0                  3.0
+5             TA     1Fam               0                  2.0
+6             Gd     1Fam               0                  3.0
+7             TA     1Fam               0                  2.0
+8             TA     1Fam               0                  2.0
+9             TA   2fmCon               1                  2.0
+10            TA     1Fam               0                  2.0
+11            Ex     1Fam               0                  4.0
+12            TA     1Fam               0                  2.0
+13            Gd     1Fam               0                  3.0
+14            TA     1Fam               0                  2.0
+15            TA     1Fam               0                  2.0
+16            TA     1Fam               0                  2.0
+17            TA   Duplex               2                  2.0
+18            Gd     1Fam               0                  3.0
+19            TA     1Fam               0                  2.0
+20            Gd     1Fam               0                  3.0
+21            Gd     1Fam               0                  3.0
+22            Gd     1Fam               0                  3.0
+23            TA   TwnhsE               4                  2.0
+24            Gd     1Fam               0                  3.0
+25            Gd     1Fam               0                  3.0
+26            Gd     1Fam               0                  3.0
+27            Gd     1Fam               0                  3.0
+28            TA     1Fam               0                  2.0
+29            Fa     1Fam               0                  NaN
+30            TA     1Fam               0                  2.0
+31            Gd     1Fam               0                  3.0
+32            Gd     1Fam               0                  3.0
+33            Gd     1Fam               0                  3.0
+34            Ex   TwnhsE               4                  4.0
+35            Gd     1Fam               0                  3.0
+36            TA     1Fam               0                  2.0
+37            TA     1Fam               0                  2.0
+38            Gd     1Fam               0                  3.0
+39            Fa   Duplex               2                  NaN
+40            TA     1Fam               0                  2.0
+41            TA     1Fam               0                  2.0
+42            Gd     1Fam               0                  3.0
+43            TA     1Fam               0                  2.0
+44            TA     1Fam               0                  2.0
+45            Ex   TwnhsE               4                  4.0
+46            Gd     1Fam               0                  3.0
+47            Gd     1Fam               0                  3.0
+48            TA   2fmCon               1                  2.0
+49            TA     1Fam               0                  2.0
+50            TA     1Fam               0                  2.0
+51            TA     1Fam               0                  2.0
+52            TA   Duplex               2                  2.0
+53            Gd     1Fam               0                  3.0
+54            TA     1Fam               0                  2.0
+55            TA     1Fam               0                  2.0
+56            Gd    Twnhs               3                  3.0
+57            Gd     1Fam               0                  3.0
+58            Gd     1Fam               0                  3.0
+59            TA     1Fam               0                  2.0
+60            Gd     1Fam               0                  3.0
+61            Fa     1Fam               0                  NaN
+62            Gd   TwnhsE               4                  3.0
+63            TA     1Fam               0                  2.0
+64            Gd     1Fam               0                  3.0
+65            Gd     1Fam               0                  3.0
+66            TA     1Fam               0                  2.0
+67            Gd     1Fam               0                  3.0
+68            TA     1Fam               0                  2.0
+69            TA     1Fam               0                  2.0
+70            TA     1Fam               0                  2.0
+71            TA     1Fam               0                  2.0
+72            TA     1Fam               0                  2.0
+73            TA     1Fam               0                  2.0
+74            TA     1Fam               0                  2.0
+75            TA    Twnhs               3                  2.0
+76            TA     1Fam               0                  2.0
+77            TA     1Fam               0                  2.0
+78            TA   Duplex               2                  2.0
+79            TA     1Fam               0                  2.0
+80            Gd     1Fam               0                  3.0
+81            TA   TwnhsE               4                  2.0
+82            Gd     1Fam               0                  3.0
+83            TA     1Fam               0                  2.0
+84            TA     1Fam               0                  2.0
+85            Gd     1Fam               0                  3.0
+86            Gd     1Fam               0                  3.0
+87            Gd   TwnhsE               4                  3.0
+88            Fa     1Fam               0                  NaN
+89            TA     1Fam               0                  2.0
+90            TA     1Fam               0                  2.0
+91            TA     1Fam               0                  2.0
+92            TA     1Fam               0                  2.0
+93            TA   2fmCon               1                  2.0
+94            Gd     1Fam               0                  3.0
+95            TA     1Fam               0                  2.0
+96            Gd     1Fam               0                  3.0
+97            TA     1Fam               0                  2.0
+98            TA     1Fam               0                  2.0
+99            TA     1Fam               0                  2.0
+100           Gd     1Fam               0                  3.0
+101           Gd     1Fam               0                  3.0
+102           TA   Duplex               2                  2.0
+103           Gd     1Fam               0                  3.0
+104           TA     1Fam               0                  2.0
+105           Gd     1Fam               0                  3.0
+106           TA     1Fam               0                  2.0
+107           TA     1Fam               0                  2.0
+108           Fa     1Fam               0                  NaN
+109           TA     1Fam               0                  2.0
+110           TA     1Fam               0                  2.0
+111           TA     1Fam               0                  2.0
+112           Ex     1Fam               0                  4.0
+113           Gd     1Fam               0                  3.0
+114           Gd     1Fam               0                  3.0
+115           TA   TwnhsE               4                  2.0
+116           TA     1Fam               0                  2.0
+117           TA     1Fam               0                  2.0
+118           Gd     1Fam               0                  3.0
+119           Gd     1Fam               0                  3.0
+120           TA     1Fam               0                  2.0
+121           TA     1Fam               0                  2.0
+122           TA     1Fam               0                  2.0
+123           Gd   TwnhsE               4                  3.0
+124           TA     1Fam               0                  2.0
+125           TA   2fmCon               1                  2.0
+126           TA   TwnhsE               4                  2.0
+127           TA     1Fam               0                  2.0
+128           TA     1Fam               0                  2.0
+129           Ex     1Fam               0                  4.0
+130           Gd     1Fam               0                  3.0
+131           Gd     1Fam               0                  3.0
+132           Gd     1Fam               0                  3.0
+133           Gd     1Fam               0                  3.0
+134           TA     1Fam               0                  2.0
+135           TA     1Fam               0                  2.0
+136           TA     1Fam               0                  2.0
+137           TA   Duplex               2                  2.0
+138           Gd     1Fam               0                  3.0
+139           Gd     1Fam               0                  3.0
+140           TA     1Fam               0                  2.0
+141           Gd     1Fam               0                  3.0
+142           TA     1Fam               0                  2.0
+143           Gd     1Fam               0                  3.0
+144           TA   Duplex               2                  2.0
+145           Gd    Twnhs               3                  3.0
+146           TA     1Fam               0                  2.0
+147           Gd     1Fam               0                  3.0
+148           Gd     1Fam               0                  3.0
+149           TA     1Fam               0                  2.0
+150           TA     1Fam               0                  2.0
+151           Gd     1Fam               0                  3.0
+152           TA     1Fam               0                  2.0
+153           TA     1Fam               0                  2.0
+154           TA     1Fam               0                  2.0
+155           TA     1Fam               0                  2.0
+156           TA     1Fam               0                  2.0
+157           Ex     1Fam               0                  4.0
+158           Gd     1Fam               0                  3.0
+159           Gd     1Fam               0                  3.0
+160           TA     1Fam               0                  2.0
+161           Ex     1Fam               0                  4.0
+162           Gd     1Fam               0                  3.0
+163           TA     1Fam               0                  2.0
+164           Gd     1Fam               0                  3.0
+165           TA   2fmCon               1                  2.0
+166           TA     1Fam               0                  2.0
+167           Ex     1Fam               0                  4.0
+168           Gd     1Fam               0                  3.0
+169           TA     1Fam               0                  2.0
+170           TA     1Fam               0                  2.0
+171           TA     1Fam               0                  2.0
+172           Gd   TwnhsE               4                  3.0
+173           TA     1Fam               0                  2.0
+174           TA     1Fam               0                  2.0
+175           Gd     1Fam               0                  3.0
+176           TA     1Fam               0                  2.0
+177           Gd     1Fam               0                  3.0
+178           Ex     1Fam               0                  4.0
+179           TA     1Fam               0                  2.0
+180           Gd    Twnhs               3                  3.0
+181           TA     1Fam               0                  2.0
+182           TA     1Fam               0                  2.0
+183           Gd     1Fam               0                  3.0
+184           TA     1Fam               0                  2.0
+185           Ex     1Fam               0                  4.0
+186           Gd     1Fam               0                  3.0
+187           TA     1Fam               0                  2.0
+188           TA   Duplex               2                  2.0
+189           Ex   TwnhsE               4                  4.0
+190           Gd     1Fam               0                  3.0
+191           Gd     1Fam               0                  3.0
+192           Gd     1Fam               0                  3.0
+193           Gd    Twnhs               3                  3.0
+194           TA     1Fam               0                  2.0
+195           TA    Twnhs               3                  2.0
+196           Ex     1Fam               0                  4.0
+197           Gd     1Fam               0                  3.0
+198           TA     1Fam               0                  2.0
+199           Ex     1Fam               0                  4.0
+200           TA     1Fam               0                  2.0
+201           TA     1Fam               0                  2.0
+202           TA     1Fam               0                  2.0
+203           Gd   TwnhsE               4                  3.0
+204           TA     1Fam               0                  2.0
+205           TA     1Fam               0                  2.0
+206           TA     1Fam               0                  2.0
+207           TA     1Fam               0                  2.0
+208           TA     1Fam               0                  2.0
+209           TA     1Fam               0                  2.0
+210           TA     1Fam               0                  2.0
+211           Gd     1Fam               0                  3.0
+212           Gd     1Fam               0                  3.0
+213           TA     1Fam               0                  2.0
+214           TA     1Fam               0                  2.0
+215           Gd     1Fam               0                  3.0
+216           Gd     1Fam               0                  3.0
+217           TA     1Fam               0                  2.0
+218           Gd     1Fam               0                  3.0
+219           Gd   TwnhsE               4                  3.0
+220           Gd     1Fam               0                  3.0
+221           Gd     1Fam               0                  3.0
+222           TA     1Fam               0                  2.0
+223           TA     1Fam               0                  2.0
+224           Ex     1Fam               0                  4.0
+225           TA    Twnhs               3                  2.0
+226           Gd     1Fam               0                  3.0
+227           TA    Twnhs               3                  2.0
+228           TA     1Fam               0                  2.0
+229           Gd   TwnhsE               4                  3.0
+230           TA     1Fam               0                  2.0
+231           Ex     1Fam               0                  4.0
+232           TA    Twnhs               3                  2.0
+233           TA     1Fam               0                  2.0
+234           Gd     1Fam               0                  3.0
+235           TA   TwnhsE               4                  2.0
+236           Gd     1Fam               0                  3.0
+237           Gd     1Fam               0                  3.0
+238           Gd     1Fam               0                  3.0
+239           TA     1Fam               0                  2.0
+240           Gd     1Fam               0                  3.0
+241           Gd     1Fam               0                  3.0
+242           TA     1Fam               0                  2.0
+243           TA   TwnhsE               4                  2.0
+244           Gd     1Fam               0                  3.0
+245           TA     1Fam               0                  2.0
+246           Fa   2fmCon               1                  NaN
+247           TA     1Fam               0                  2.0
+248           Gd     1Fam               0                  3.0
+249           Gd     1Fam               0                  3.0
+250           Fa     1Fam               0                  NaN
+251           Gd   TwnhsE               4                  3.0
+252           Gd     1Fam               0                  3.0
+253           Gd     1Fam               0                  3.0
+254           TA     1Fam               0                  2.0
+255           Gd     1Fam               0                  3.0
+256           Gd     1Fam               0                  3.0
+257           Gd     1Fam               0                  3.0
+258           Gd     1Fam               0                  3.0
+259           TA     1Fam               0                  2.0
+260           TA     1Fam               0                  2.0
+261           Ex     1Fam               0                  4.0
+262           TA     1Fam               0                  2.0
+263           TA     1Fam               0                  2.0
+264           TA     1Fam               0                  2.0
+265           Gd     1Fam               0                  3.0
+266           TA     1Fam               0                  2.0
+267           Gd     1Fam               0                  3.0
+268           TA     1Fam               0                  2.0
+269           TA     1Fam               0                  2.0
+270           Gd     1Fam               0                  3.0
+271           TA     1Fam               0                  2.0
+272           Gd     1Fam               0                  3.0
+273           TA     1Fam               0                  2.0
+274           TA     1Fam               0                  2.0
+275           Ex     1Fam               0                  4.0
+276           Gd     1Fam               0                  3.0
+277           TA     1Fam               0                  2.0
+278           Ex     1Fam               0                  4.0
+279           TA     1Fam               0                  2.0
+280           Gd     1Fam               0                  3.0
+281           Gd     1Fam               0                  3.0
+282           Gd    Twnhs               3                  3.0
+283           Gd     1Fam               0                  3.0
+284           Gd   TwnhsE               4                  3.0
+285           Gd   TwnhsE               4                  3.0
+286           Gd     1Fam               0                  3.0
+287           TA     1Fam               0                  2.0
+288           TA     1Fam               0                  2.0
+289           TA     1Fam               0                  2.0
+290           Gd     1Fam               0                  3.0
+291           Fa   2fmCon               1                  NaN
+292           TA     1Fam               0                  2.0
+293           Gd     1Fam               0                  3.0
+294           TA     1Fam               0                  2.0
+295           TA     1Fam               0                  2.0
+296           TA     1Fam               0                  2.0
+297           Gd     1Fam               0                  3.0
+298           TA     1Fam               0                  2.0
+299           Gd     1Fam               0                  3.0
+300           TA   2fmCon               1                  2.0
+301           Gd     1Fam               0                  3.0
+302           Gd     1Fam               0                  3.0
+303           TA     1Fam               0                  2.0
+304           Gd     1Fam               0                  3.0
+305           Gd     1Fam               0                  3.0
+306           Gd     1Fam               0                  3.0
+307           Fa     1Fam               0                  NaN
+308           TA     1Fam               0                  2.0
+309           Ex     1Fam               0                  4.0
+310           Gd     1Fam               0                  3.0
+311           TA     1Fam               0                  2.0
+312           TA   2fmCon               1                  2.0
+313           TA     1Fam               0                  2.0
+314           Ex     1Fam               0                  4.0
+315           Gd     1Fam               0                  3.0
+316           Ex     1Fam               0                  4.0
+317           Gd     1Fam               0                  3.0
+318           Gd     1Fam               0                  3.0
+319           TA     1Fam               0                  2.0
+320           Gd     1Fam               0                  3.0
+321           Gd     1Fam               0                  3.0
+322           Gd     1Fam               0                  3.0
+323           TA     1Fam               0                  2.0
+324           Gd     1Fam               0                  3.0
+325           TA     1Fam               0                  2.0
+326           Gd   TwnhsE               4                  3.0
+327           TA     1Fam               0                  2.0
+328           Gd     1Fam               0                  3.0
+329           TA     1Fam               0                  2.0
+330           TA   Duplex               2                  2.0
+331           TA     1Fam               0                  2.0
+332           Gd     1Fam               0                  3.0
+333           Gd   TwnhsE               4                  3.0
+334           TA     1Fam               0                  2.0
+335           TA   2fmCon               1                  2.0
+336           Gd     1Fam               0                  3.0
+337           Gd     1Fam               0                  3.0
+338           Gd     1Fam               0                  3.0
+339           TA     1Fam               0                  2.0
+340           Gd     1Fam               0                  3.0
+341           TA     1Fam               0                  2.0
+342           TA   Duplex               2                  2.0
+343           Ex   TwnhsE               4                  4.0
+344           TA   TwnhsE               4                  2.0
+345           Fa     1Fam               0                  NaN
+346           TA     1Fam               0                  2.0
+347           TA     1Fam               0                  2.0
+348           Gd    Twnhs               3                  3.0
+349           Ex     1Fam               0                  4.0
+350           Ex   TwnhsE               4                  4.0
+351           Gd     1Fam               0                  3.0
+352           TA     1Fam               0                  2.0
+353           TA     1Fam               0                  2.0
+354           TA     1Fam               0                  2.0
+355           Gd     1Fam               0                  3.0
+356           Gd     1Fam               0                  3.0
+357           TA   TwnhsE               4                  2.0
+358           Gd     1Fam               0                  3.0
+359           Gd     1Fam               0                  3.0
+360           TA     1Fam               0                  2.0
+361           TA     1Fam               0                  2.0
+362           Gd     1Fam               0                  3.0
+363           Gd    Twnhs               3                  3.0
+364           TA     1Fam               0                  2.0
+365           TA     1Fam               0                  2.0
+366           TA     1Fam               0                  2.0
+367           TA     1Fam               0                  2.0
+368           TA     1Fam               0                  2.0
+369           Gd     1Fam               0                  3.0
+370           TA     1Fam               0                  2.0
+371           TA     1Fam               0                  2.0
+372           TA   TwnhsE               4                  2.0
+373           TA     1Fam               0                  2.0
+374           Gd     1Fam               0                  3.0
+375           Fa     1Fam               0                  NaN
+376           TA     1Fam               0                  2.0
+377           Gd     1Fam               0                  3.0
+378           Ex     1Fam               0                  4.0
+379           TA     1Fam               0                  2.0
+380           Gd     1Fam               0                  3.0
+381           Gd     1Fam               0                  3.0
+382           Gd     1Fam               0                  3.0
+383           TA     1Fam               0                  2.0
+384           Gd     1Fam               0                  3.0
+385           Gd   TwnhsE               4                  3.0
+386           TA     1Fam               0                  2.0
+387           TA     1Fam               0                  2.0
+388           Gd     1Fam               0                  3.0
+389           Ex     1Fam               0                  4.0
+390           TA     1Fam               0                  2.0
+391           Gd     1Fam               0                  3.0
+392           TA     1Fam               0                  2.0
+393           TA     1Fam               0                  2.0
+394           TA     1Fam               0                  2.0
+395           TA     1Fam               0                  2.0
+396           TA     1Fam               0                  2.0
+397           TA     1Fam               0                  2.0
+398           TA     1Fam               0                  2.0
+399           Gd     1Fam               0                  3.0
+400           Ex   TwnhsE               4                  4.0
+401           Gd     1Fam               0                  3.0
+402           TA     1Fam               0                  2.0
+403           Gd     1Fam               0                  3.0
+404           TA     1Fam               0                  2.0
+405           TA     1Fam               0                  2.0
+406           TA     1Fam               0                  2.0
+407           TA     1Fam               0                  2.0
+408           Gd     1Fam               0                  3.0
+409           Ex     1Fam               0                  4.0
+410           TA     1Fam               0                  2.0
+411           TA   2fmCon               1                  2.0
+412           Gd     1Fam               0                  3.0
+413           TA     1Fam               0                  2.0
+414           Gd     1Fam               0                  3.0
+415           Gd     1Fam               0                  3.0
+416           TA     1Fam               0                  2.0
+417           TA     1Fam               0                  2.0
+418           TA     1Fam               0                  2.0
+419           TA     1Fam               0                  2.0
+420           TA   Duplex               2                  2.0
+421           Gd     1Fam               0                  3.0
+422           TA     1Fam               0                  2.0
+423           Gd     1Fam               0                  3.0
+424           TA     1Fam               0                  2.0
+425           TA     1Fam               0                  2.0
+426           Gd     1Fam               0                  3.0
+427           TA     1Fam               0                  2.0
+428           Gd     1Fam               0                  3.0
+429           Gd     1Fam               0                  3.0
+430           TA    Twnhs               3                  2.0
+431           TA     1Fam               0                  2.0
+432           TA   TwnhsE               4                  2.0
+433           TA     1Fam               0                  2.0
+434           TA    Twnhs               3                  2.0
+435           Gd     1Fam               0                  3.0
+436           TA     1Fam               0                  2.0
+437           TA     1Fam               0                  2.0
+438           Gd     1Fam               0                  3.0
+439           Gd     1Fam               0                  3.0
+440           Ex     1Fam               0                  4.0
+441           Fa   Duplex               2                  NaN
+442           TA     1Fam               0                  2.0
+443           Gd   TwnhsE               4                  3.0
+444           Gd     1Fam               0                  3.0
+445           TA     1Fam               0                  2.0
+446           Gd     1Fam               0                  3.0
+447           Gd     1Fam               0                  3.0
+448           TA     1Fam               0                  2.0
+449           TA     1Fam               0                  2.0
+450           Gd     1Fam               0                  3.0
+451           Gd     1Fam               0                  3.0
+452           TA     1Fam               0                  2.0
+453           Gd     1Fam               0                  3.0
+454           TA   Duplex               2                  2.0
+455           TA     1Fam               0                  2.0
+456           TA     1Fam               0                  2.0
+457           Gd     1Fam               0                  3.0
+458           Gd     1Fam               0                  3.0
+459           Gd     1Fam               0                  3.0
+460           TA     1Fam               0                  2.0
+461           Gd     1Fam               0                  3.0
+462           TA     1Fam               0                  2.0
+463           TA     1Fam               0                  2.0
+464           TA     1Fam               0                  2.0
+465           Gd   TwnhsE               4                  3.0
+466           TA     1Fam               0                  2.0
+467           Gd     1Fam               0                  3.0
+468           Gd     1Fam               0                  3.0
+469           Gd     1Fam               0                  3.0
+470           Gd   TwnhsE               4                  3.0
+471           TA     1Fam               0                  2.0
+472           TA   TwnhsE               4                  2.0
+473           Gd     1Fam               0                  3.0
+474           Ex   TwnhsE               4                  4.0
+475           TA     1Fam               0                  2.0
+476           Gd     1Fam               0                  3.0
+477           Ex     1Fam               0                  4.0
+478           Gd     1Fam               0                  3.0
+479           TA     1Fam               0                  2.0
+480           Gd     1Fam               0                  3.0
+481           Ex     1Fam               0                  4.0
+482           Ex     1Fam               0                  4.0
+483           TA    Twnhs               3                  2.0
+484           Gd     1Fam               0                  3.0
+485           Gd     1Fam               0                  3.0
+486           TA     1Fam               0                  2.0
+487           TA     1Fam               0                  2.0
+488           TA   2fmCon               1                  2.0
+489           Gd    Twnhs               3                  3.0
+490           TA   TwnhsE               4                  2.0
+491           Fa     1Fam               0                  NaN
+492           TA     1Fam               0                  2.0
+493           TA     1Fam               0                  2.0
+494           TA     1Fam               0                  2.0
+495           TA     1Fam               0                  2.0
+496           Gd     1Fam               0                  3.0
+497           TA     1Fam               0                  2.0
+498           Gd     1Fam               0                  3.0
+499           TA     1Fam               0                  2.0
+500           TA    Twnhs               3                  2.0
+501           Gd     1Fam               0                  3.0
+502           TA     1Fam               0                  2.0
+503           TA     1Fam               0                  2.0
+504           TA   TwnhsE               4                  2.0
+505           TA   Duplex               2                  2.0
+506           Gd     1Fam               0                  3.0
+507           Gd     1Fam               0                  3.0
+508           Gd     1Fam               0                  3.0
+509           TA     1Fam               0                  2.0
+510           TA     1Fam               0                  2.0
+511           Gd   TwnhsE               4                  3.0
+512           TA     1Fam               0                  2.0
+513           TA     1Fam               0                  2.0
+514           TA     1Fam               0                  2.0
+515           Ex     1Fam               0                  4.0
+516           TA     1Fam               0                  2.0
+517           Gd     1Fam               0                  3.0
+518           TA     1Fam               0                  2.0
+519           Gd     1Fam               0                  3.0
+520           TA   2fmCon               1                  2.0
+521           TA     1Fam               0                  2.0
+522           TA     1Fam               0                  2.0
+523           Ex     1Fam               0                  4.0
+524           Gd     1Fam               0                  3.0
+525           Gd     1Fam               0                  3.0
+526           TA     1Fam               0                  2.0
+527           Ex     1Fam               0                  4.0
+528           TA     1Fam               0                  2.0
+529           TA     1Fam               0                  2.0
+530           Gd     1Fam               0                  3.0
+531           TA     1Fam               0                  2.0
+532           TA     1Fam               0                  2.0
+533           Fa     1Fam               0                  NaN
+534           Gd     1Fam               0                  3.0
+535           TA   2fmCon               1                  2.0
+536           Gd     1Fam               0                  3.0
+537           TA     1Fam               0                  2.0
+538           TA     1Fam               0                  2.0
+539           Gd     1Fam               0                  3.0
+540           Ex     1Fam               0                  4.0
+541           Gd     1Fam               0                  3.0
+542           Gd     1Fam               0                  3.0
+543           TA   TwnhsE               4                  2.0
+544           Gd     1Fam               0                  3.0
+545           Gd     1Fam               0                  3.0
+546           TA     1Fam               0                  2.0
+547           TA     1Fam               0                  2.0
+548           TA     1Fam               0                  2.0
+549           Gd     1Fam               0                  3.0
+550           TA   TwnhsE               4                  2.0
+551           TA     1Fam               0                  2.0
+552           Gd     1Fam               0                  3.0
+553           Gd     1Fam               0                  3.0
+554           Gd     1Fam               0                  3.0
+555           TA     1Fam               0                  2.0
+556           TA     1Fam               0                  2.0
+557           TA     1Fam               0                  2.0
+558           TA     1Fam               0                  2.0
+559           Gd   TwnhsE               4                  3.0
+560           TA     1Fam               0                  2.0
+561           TA     1Fam               0                  2.0
+562           TA     1Fam               0                  2.0
+563           TA     1Fam               0                  2.0
+564           Gd     1Fam               0                  3.0
+565           Fa     1Fam               0                  NaN
+566           Ex     1Fam               0                  4.0
+567           Gd     1Fam               0                  3.0
+568           Gd     1Fam               0                  3.0
+569           TA   Duplex               2                  2.0
+570           TA   Duplex               2                  2.0
+571           Gd     1Fam               0                  3.0
+572           Gd     1Fam               0                  3.0
+573           TA     1Fam               0                  2.0
+574           TA     1Fam               0                  2.0
+575           TA     1Fam               0                  2.0
+576           TA     1Fam               0                  2.0
+577           TA     1Fam               0                  2.0
+578           Gd   TwnhsE               4                  3.0
+579           TA     1Fam               0                  2.0
+580           Gd     1Fam               0                  3.0
+581           Ex     1Fam               0                  4.0
+582           TA   Duplex               2                  2.0
+583           Gd     1Fam               0                  3.0
+584           Gd     1Fam               0                  3.0
+585           Gd     1Fam               0                  3.0
+586           Fa     1Fam               0                  NaN
+587           TA     1Fam               0                  2.0
+588           Ex     1Fam               0                  4.0
+589           TA     1Fam               0                  2.0
+590           Gd     1Fam               0                  3.0
+591           Ex     1Fam               0                  4.0
+592           TA     1Fam               0                  2.0
+593           Gd   TwnhsE               4                  3.0
+594           TA     1Fam               0                  2.0
+595           Gd     1Fam               0                  3.0
+596           TA     1Fam               0                  2.0
+597           Gd   TwnhsE               4                  3.0
+598           Gd     1Fam               0                  3.0
+599           TA    Twnhs               3                  2.0
+600           Ex     1Fam               0                  4.0
+601           Gd     1Fam               0                  3.0
+602           Gd     1Fam               0                  3.0
+603           Gd   TwnhsE               4                  3.0
+604           Gd     1Fam               0                  3.0
+605           TA     1Fam               0                  2.0
+606           Gd     1Fam               0                  3.0
+607           Ex     1Fam               0                  4.0
+608           TA     1Fam               0                  2.0
+609           TA     1Fam               0                  2.0
+610           Ex     1Fam               0                  4.0
+611           TA     1Fam               0                  2.0
+612           Ex     1Fam               0                  4.0
+613           TA     1Fam               0                  2.0
+614           TA   TwnhsE               4                  2.0
+615           Gd     1Fam               0                  3.0
+616           Gd     1Fam               0                  3.0
+617           Gd     1Fam               0                  3.0
+618           Gd     1Fam               0                  3.0
+619           Gd     1Fam               0                  3.0
+620           TA     1Fam               0                  2.0
+621           TA     1Fam               0                  2.0
+622           TA     1Fam               0                  2.0
+623           Gd   TwnhsE               4                  3.0
+624           TA     1Fam               0                  2.0
+625           TA     1Fam               0                  2.0
+626           TA     1Fam               0                  2.0
+627           TA     1Fam               0                  2.0
+628           Fa     1Fam               0                  NaN
+629           TA     1Fam               0                  2.0
+630           Ex     1Fam               0                  4.0
+631           Gd    Twnhs               3                  3.0
+632           TA     1Fam               0                  2.0
+633           TA     1Fam               0                  2.0
+634           TA   Duplex               2                  2.0
+635           Fa   2fmCon               1                  NaN
+636           Fa     1Fam               0                  NaN
+637           Gd   2fmCon               1                  3.0
+638           TA     1Fam               0                  2.0
+639           Ex   TwnhsE               4                  4.0
+640           Ex   TwnhsE               4                  4.0
+641           Gd     1Fam               0                  3.0
+642           Ex     1Fam               0                  4.0
+643           TA     1Fam               0                  2.0
+644           Ex     1Fam               0                  4.0
+645           TA     1Fam               0                  2.0
+646           TA     1Fam               0                  2.0
+647           TA     1Fam               0                  2.0
+648           TA     1Fam               0                  2.0
+649           TA    Twnhs               3                  2.0
+650           Gd     1Fam               0                  3.0
+651           TA     1Fam               0                  2.0
+652           Gd     1Fam               0                  3.0
+653           TA     1Fam               0                  2.0
+654           Gd     1Fam               0                  3.0
+655           TA    Twnhs               3                  2.0
+656           Gd     1Fam               0                  3.0
+657           TA     1Fam               0                  2.0
+658           TA     1Fam               0                  2.0
+659           TA     1Fam               0                  2.0
+660           TA     1Fam               0                  2.0
+661           Gd     1Fam               0                  3.0
+662           TA     1Fam               0                  2.0
+663           TA     1Fam               0                  2.0
+664           Ex     1Fam               0                  4.0
+665           Gd     1Fam               0                  3.0
+666           TA     1Fam               0                  2.0
+667           Gd     1Fam               0                  3.0
+668           TA     1Fam               0                  2.0
+669           Fa     1Fam               0                  NaN
+670           Gd     1Fam               0                  3.0
+671           TA     1Fam               0                  2.0
+672           TA     1Fam               0                  2.0
+673           Gd     1Fam               0                  3.0
+674           TA     1Fam               0                  2.0
+675           TA    Twnhs               3                  2.0
+676           TA     1Fam               0                  2.0
+677           Gd     1Fam               0                  3.0
+678           Gd     1Fam               0                  3.0
+679           TA     1Fam               0                  2.0
+680           TA   TwnhsE               4                  2.0
+681           TA     1Fam               0                  2.0
+682           Gd     1Fam               0                  3.0
+683           Gd     1Fam               0                  3.0
+684           TA     1Fam               0                  2.0
+685           Gd   TwnhsE               4                  3.0
+686           Gd     1Fam               0                  3.0
+687           Gd   TwnhsE               4                  3.0
+688           Gd     1Fam               0                  3.0
+689           Gd   TwnhsE               4                  3.0
+690           Gd   TwnhsE               4                  3.0
+691           Ex     1Fam               0                  4.0
+692           Gd     1Fam               0                  3.0
+693           TA     1Fam               0                  2.0
+694           TA     1Fam               0                  2.0
+695           Gd     1Fam               0                  3.0
+696           TA     1Fam               0                  2.0
+697           TA     1Fam               0                  2.0
+698           TA     1Fam               0                  2.0
+699           Gd   TwnhsE               4                  3.0
+700           Gd     1Fam               0                  3.0
+701           TA     1Fam               0                  2.0
+702           Ex     1Fam               0                  4.0
+703           Gd   2fmCon               1                  3.0
+704           Gd     1Fam               0                  3.0
+705           Fa   2fmCon               1                  NaN
+706           Gd     1Fam               0                  3.0
+707           Gd   TwnhsE               4                  3.0
+708           Gd     1Fam               0                  3.0
+709           TA     1Fam               0                  2.0
+710           TA     1Fam               0                  2.0
+711           TA     1Fam               0                  2.0
+712           Gd   TwnhsE               4                  3.0
+713           TA   2fmCon               1                  2.0
+714           Gd     1Fam               0                  3.0
+715           TA     1Fam               0                  2.0
+716           TA     1Fam               0                  2.0
+717           Gd     1Fam               0                  3.0
+718           Gd     1Fam               0                  3.0
+719           TA     1Fam               0                  2.0
+720           Gd     1Fam               0                  3.0
+721           Gd   TwnhsE               4                  3.0
+722           TA     1Fam               0                  2.0
+723           TA     1Fam               0                  2.0
+724           Ex     1Fam               0                  4.0
+725           Gd     1Fam               0                  3.0
+726           Gd     1Fam               0                  3.0
+727           Gd     1Fam               0                  3.0
+728           TA   Duplex               2                  2.0
+729           TA     1Fam               0                  2.0
+730           Gd   TwnhsE               4                  3.0
+731           Gd     1Fam               0                  3.0
+732           Gd     1Fam               0                  3.0
+733           TA     1Fam               0                  2.0
+734           TA     1Fam               0                  2.0
+735           TA     1Fam               0                  2.0
+736           TA   Duplex               2                  2.0
+737           Gd     1Fam               0                  3.0
+738           TA   Duplex               2                  2.0
+739           Gd     1Fam               0                  3.0
+740           TA     1Fam               0                  2.0
+741           Gd     1Fam               0                  3.0
+742           TA     1Fam               0                  2.0
+743           TA     1Fam               0                  2.0
+744           Gd   TwnhsE               4                  3.0
+745           Gd     1Fam               0                  3.0
+746           Gd     1Fam               0                  3.0
+747           Gd     1Fam               0                  3.0
+748           Gd     1Fam               0                  3.0
+749           TA     1Fam               0                  2.0
+750           TA     1Fam               0                  2.0
+751           Gd     1Fam               0                  3.0
+752           Gd     1Fam               0                  3.0
+753           Ex     1Fam               0                  4.0
+754           Gd     1Fam               0                  3.0
+755           TA   TwnhsE               4                  2.0
+756           Gd     1Fam               0                  3.0
+757           TA     1Fam               0                  2.0
+758           TA    Twnhs               3                  2.0
+759           Gd     1Fam               0                  3.0
+760           TA     1Fam               0                  2.0
+761           Fa     1Fam               0                  NaN
+762           Gd     1Fam               0                  3.0
+763           Gd     1Fam               0                  3.0
+764           Ex   TwnhsE               4                  4.0
+765           Ex     1Fam               0                  4.0
+766           TA     1Fam               0                  2.0
+767           TA     1Fam               0                  2.0
+768           Gd     1Fam               0                  3.0
+769           Ex     1Fam               0                  4.0
+770           TA     1Fam               0                  2.0
+771           TA     1Fam               0                  2.0
+772           TA     1Fam               0                  2.0
+773           TA     1Fam               0                  2.0
+774           Gd     1Fam               0                  3.0
+775           TA   TwnhsE               4                  2.0
+776           Gd     1Fam               0                  3.0
+777           TA     1Fam               0                  2.0
+778           TA   Duplex               2                  2.0
+779           TA   Duplex               2                  2.0
+780           TA     1Fam               0                  2.0
+781           Gd     1Fam               0                  3.0
+782           Gd     1Fam               0                  3.0
+783           Gd     1Fam               0                  3.0
+784           TA     1Fam               0                  2.0
+785           TA     1Fam               0                  2.0
+786           TA     1Fam               0                  2.0
+787           Gd     1Fam               0                  3.0
+788           TA     1Fam               0                  2.0
+789           Gd     1Fam               0                  3.0
+790           Gd   TwnhsE               4                  3.0
+791           TA     1Fam               0                  2.0
+792           TA     1Fam               0                  2.0
+793           Gd     1Fam               0                  3.0
+794           Gd     1Fam               0                  3.0
+795           TA     1Fam               0                  2.0
+796           TA     1Fam               0                  2.0
+797           TA     1Fam               0                  2.0
+798           Ex     1Fam               0                  4.0
+799           Gd     1Fam               0                  3.0
+800           Gd     1Fam               0                  3.0
+801           TA     1Fam               0                  2.0
+802           Gd     1Fam               0                  3.0
+803           Ex     1Fam               0                  4.0
+804           TA     1Fam               0                  2.0
+805           Ex     1Fam               0                  4.0
+806           TA     1Fam               0                  2.0
+807           Gd     1Fam               0                  3.0
+808           TA     1Fam               0                  2.0
+809           TA     1Fam               0                  2.0
+810           Gd     1Fam               0                  3.0
+811           Gd   TwnhsE               4                  3.0
+812           Fa     1Fam               0                  NaN
+813           TA     1Fam               0                  2.0
+814           Fa     1Fam               0                  NaN
+815           Gd     1Fam               0                  3.0
+816           TA     1Fam               0                  2.0
+817           Gd     1Fam               0                  3.0
+818           TA     1Fam               0                  2.0
+819           Gd   TwnhsE               4                  3.0
+820           Gd     1Fam               0                  3.0
+821           TA   2fmCon               1                  2.0
+822           Gd     1Fam               0                  3.0
+823           TA     1Fam               0                  2.0
+824           Gd     1Fam               0                  3.0
+825           Ex     1Fam               0                  4.0
+826           Gd     1Fam               0                  3.0
+827           Gd     1Fam               0                  3.0
+828           TA     1Fam               0                  2.0
+829           Gd    Twnhs               3                  3.0
+830           TA     1Fam               0                  2.0
+831           Gd   TwnhsE               4                  3.0
+832           Gd     1Fam               0                  3.0
+833           TA     1Fam               0                  2.0
+834           TA     1Fam               0                  2.0
+835           Gd     1Fam               0                  3.0
+836           TA     1Fam               0                  2.0
+837           TA    Twnhs               3                  2.0
+838           Gd     1Fam               0                  3.0
+839           TA     1Fam               0                  2.0
+840           Fa     1Fam               0                  NaN
+841           Gd     1Fam               0                  3.0
+842           TA     1Fam               0                  2.0
+843           TA   Duplex               2                  2.0
+844           TA     1Fam               0                  2.0
+845           TA     1Fam               0                  2.0
+846           Gd     1Fam               0                  3.0
+847           TA     1Fam               0                  2.0
+848           TA     1Fam               0                  2.0
+849           TA     1Fam               0                  2.0
+850           Gd   TwnhsE               4                  3.0
+851           Gd   TwnhsE               4                  3.0
+852           TA     1Fam               0                  2.0
+853           TA     1Fam               0                  2.0
+854           TA     1Fam               0                  2.0
+855           TA     1Fam               0                  2.0
+856           TA     1Fam               0                  2.0
+857           TA     1Fam               0                  2.0
+858           TA     1Fam               0                  2.0
+859           Gd     1Fam               0                  3.0
+860           Gd     1Fam               0                  3.0
+861           TA   2fmCon               1                  2.0
+862           TA     1Fam               0                  2.0
+863           TA     1Fam               0                  2.0
+864           Gd     1Fam               0                  3.0
+865           TA     1Fam               0                  2.0
+866           Gd     1Fam               0                  3.0
+867           Fa     1Fam               0                  NaN
+868           TA     1Fam               0                  2.0
+869           Gd     1Fam               0                  3.0
+870           TA     1Fam               0                  2.0
+871           Gd     1Fam               0                  3.0
+872           Gd     1Fam               0                  3.0
+873           TA     1Fam               0                  2.0
+874           TA     1Fam               0                  2.0
+875           Ex     1Fam               0                  4.0
+876           TA     1Fam               0                  2.0
+877           Ex     1Fam               0                  4.0
+878           Gd     1Fam               0                  3.0
+879           TA     1Fam               0                  2.0
+880           TA     1Fam               0                  2.0
+881           Gd     1Fam               0                  3.0
+882           TA     1Fam               0                  2.0
+883           TA     1Fam               0                  2.0
+884           TA     1Fam               0                  2.0
+885           Gd   TwnhsE               4                  3.0
+886           TA   Duplex               2                  2.0
+887           TA     1Fam               0                  2.0
+888           Gd     1Fam               0                  3.0
+889           TA     1Fam               0                  2.0
+890           TA     1Fam               0                  2.0
+891           TA     1Fam               0                  2.0
+892           TA     1Fam               0                  2.0
+893           TA     1Fam               0                  2.0
+894           TA   Duplex               2                  2.0
+895           TA     1Fam               0                  2.0
+896           TA     1Fam               0                  2.0
+897           TA   Duplex               2                  2.0
+898           Ex     1Fam               0                  4.0
+899           TA     1Fam               0                  2.0
+900           TA     1Fam               0                  2.0
+901           TA     1Fam               0                  2.0
+902           Gd     1Fam               0                  3.0
+903           Gd     1Fam               0                  3.0
+904           TA     1Fam               0                  2.0
+905           TA     1Fam               0                  2.0
+906           Gd     1Fam               0                  3.0
+907           Gd     1Fam               0                  3.0
+908           TA     1Fam               0                  2.0
+909           Gd     1Fam               0                  3.0
+910           TA   Duplex               2                  2.0
+911           Gd     1Fam               0                  3.0
+912           TA     1Fam               0                  2.0
+913           TA   Duplex               2                  2.0
+914           Gd   TwnhsE               4                  3.0
+915           TA    Twnhs               3                  2.0
+916           TA     1Fam               0                  2.0
+917           TA     1Fam               0                  2.0
+918           Gd     1Fam               0                  3.0
+919           TA     1Fam               0                  2.0
+920           Gd     1Fam               0                  3.0
+921           TA   Duplex               2                  2.0
+922           Gd     1Fam               0                  3.0
+923           Gd   TwnhsE               4                  3.0
+924           TA     1Fam               0                  2.0
+925           Ex     1Fam               0                  4.0
+926           Ex     1Fam               0                  4.0
+927           TA     1Fam               0                  2.0
+928           Ex     1Fam               0                  4.0
+929           Gd     1Fam               0                  3.0
+930           Gd     1Fam               0                  3.0
+931           TA     1Fam               0                  2.0
+932           Ex     1Fam               0                  4.0
+933           Gd     1Fam               0                  3.0
+934           Gd     1Fam               0                  3.0
+935           TA     1Fam               0                  2.0
+936           Gd     1Fam               0                  3.0
+937           Gd     1Fam               0                  3.0
+938           Gd     1Fam               0                  3.0
+939           TA     1Fam               0                  2.0
+940           TA   Duplex               2                  2.0
+941           Gd     1Fam               0                  3.0
+942           TA   Duplex               2                  2.0
+943           TA   Duplex               2                  2.0
+944           Gd     1Fam               0                  3.0
+945           TA     1Fam               0                  2.0
+946           TA     1Fam               0                  2.0
+947           Gd     1Fam               0                  3.0
+948           Gd     1Fam               0                  3.0
+949           Gd     1Fam               0                  3.0
+950           Gd     1Fam               0                  3.0
+951           TA     1Fam               0                  2.0
+952           TA     1Fam               0                  2.0
+953           TA     1Fam               0                  2.0
+954           TA   Duplex               2                  2.0
+955           TA   Duplex               2                  2.0
+956           TA   TwnhsE               4                  2.0
+957           TA     1Fam               0                  2.0
+958           Gd     1Fam               0                  3.0
+959           Gd    Twnhs               3                  3.0
+960           TA     1Fam               0                  2.0
+961           TA     1Fam               0                  2.0
+962           Gd   TwnhsE               4                  3.0
+963           Ex     1Fam               0                  4.0
+964           Gd     1Fam               0                  3.0
+965           Gd     1Fam               0                  3.0
+966           TA     1Fam               0                  2.0
+967           TA     1Fam               0                  2.0
+968           TA     1Fam               0                  2.0
+969           TA   2fmCon               1                  2.0
+970           TA     1Fam               0                  2.0
+971           Gd    Twnhs               3                  3.0
+972           TA   TwnhsE               4                  2.0
+973           Gd     1Fam               0                  3.0
+974           Gd     1Fam               0                  3.0
+975           Gd    Twnhs               3                  3.0
+976           Fa     1Fam               0                  NaN
+977           Gd   TwnhsE               4                  3.0
+978           TA     1Fam               0                  2.0
+979           TA     1Fam               0                  2.0
+980           Ex     1Fam               0                  4.0
+981           Gd     1Fam               0                  3.0
+982           Gd     1Fam               0                  3.0
+983           Gd     1Fam               0                  3.0
+984           Gd   Duplex               2                  3.0
+985           TA   2fmCon               1                  2.0
+986           Gd     1Fam               0                  3.0
+987           Ex     1Fam               0                  4.0
+988           Gd     1Fam               0                  3.0
+989           Gd     1Fam               0                  3.0
+990           Gd     1Fam               0                  3.0
+991           Gd     1Fam               0                  3.0
+992           Gd     1Fam               0                  3.0
+993           Gd     1Fam               0                  3.0
+994           Ex     1Fam               0                  4.0
+995           TA     1Fam               0                  2.0
+996           TA     1Fam               0                  2.0
+997           TA     1Fam               0                  2.0
+998           TA     1Fam               0                  2.0
+999           Gd     1Fam               0                  3.0
+1000          Fa     1Fam               0                  NaN
+1001          Ex     1Fam               0                  4.0
+1002          Gd     1Fam               0                  3.0
+1003          TA   Duplex               2                  2.0
+1004          Gd   TwnhsE               4                  3.0
+1005          TA     1Fam               0                  2.0
+1006          TA     1Fam               0                  2.0
+1007          TA   TwnhsE               4                  2.0
+1008          Gd     1Fam               0                  3.0
+1009          TA     1Fam               0                  2.0
+1010          TA     1Fam               0                  2.0
+1011          TA   Duplex               2                  2.0
+1012          Gd     1Fam               0                  3.0
+1013          TA     1Fam               0                  2.0
+1014          TA     1Fam               0                  2.0
+1015          Gd     1Fam               0                  3.0
+1016          Gd     1Fam               0                  3.0
+1017          Gd   TwnhsE               4                  3.0
+1018          Gd     1Fam               0                  3.0
+1019          Gd   TwnhsE               4                  3.0
+1020          Gd     1Fam               0                  3.0
+1021          Gd     1Fam               0                  3.0
+1022          TA     1Fam               0                  2.0
+1023          Gd   TwnhsE               4                  3.0
+1024          Gd     1Fam               0                  3.0
+1025          TA     1Fam               0                  2.0
+1026          TA     1Fam               0                  2.0
+1027          Gd     1Fam               0                  3.0
+1028          TA     1Fam               0                  2.0
+1029          TA    Twnhs               3                  2.0
+1030          TA   2fmCon               1                  2.0
+1031          TA     1Fam               0                  2.0
+1032          Gd     1Fam               0                  3.0
+1033          Gd     1Fam               0                  3.0
+1034          Fa     1Fam               0                  NaN
+1035          TA     1Fam               0                  2.0
+1036          Ex     1Fam               0                  4.0
+1037          Gd     1Fam               0                  3.0
+1038          TA    Twnhs               3                  2.0
+1039          TA   TwnhsE               4                  2.0
+1040          TA     1Fam               0                  2.0
+1041          Gd     1Fam               0                  3.0
+1042          Gd    Twnhs               3                  3.0
+1043          Gd     1Fam               0                  3.0
+1044          Gd     1Fam               0                  3.0
+1045          TA     1Fam               0                  2.0
+1046          Ex     1Fam               0                  4.0
+1047          TA     1Fam               0                  2.0
+1048          TA     1Fam               0                  2.0
+1049          Gd     1Fam               0                  3.0
+1050          Gd     1Fam               0                  3.0
+1051          Gd     1Fam               0                  3.0
+1052          TA     1Fam               0                  2.0
+1053          TA     1Fam               0                  2.0
+1054          Gd     1Fam               0                  3.0
+1055          TA     1Fam               0                  2.0
+1056          Gd   TwnhsE               4                  3.0
+1057          Gd     1Fam               0                  3.0
+1058          Ex     1Fam               0                  4.0
+1059          TA     1Fam               0                  2.0
+1060          Gd   TwnhsE               4                  3.0
+1061          TA     1Fam               0                  2.0
+1062          TA   2fmCon               1                  2.0
+1063          Gd     1Fam               0                  3.0
+1064          TA     1Fam               0                  2.0
+1065          Gd     1Fam               0                  3.0
+1066          TA     1Fam               0                  2.0
+1067          TA     1Fam               0                  2.0
+1068          TA   TwnhsE               4                  2.0
+1069          Gd     1Fam               0                  3.0
+1070          TA     1Fam               0                  2.0
+1071          TA     1Fam               0                  2.0
+1072          TA     1Fam               0                  2.0
+1073          TA     1Fam               0                  2.0
+1074          Gd     1Fam               0                  3.0
+1075          TA     1Fam               0                  2.0
+1076          Gd     1Fam               0                  3.0
+1077          TA     1Fam               0                  2.0
+1078          Gd   TwnhsE               4                  3.0
+1079          TA     1Fam               0                  2.0
+1080          Gd     1Fam               0                  3.0
+1081          TA     1Fam               0                  2.0
+1082          Gd     1Fam               0                  3.0
+1083          TA     1Fam               0                  2.0
+1084          TA     1Fam               0                  2.0
+1085          Gd     1Fam               0                  3.0
+1086          TA   TwnhsE               4                  2.0
+1087          Gd     1Fam               0                  3.0
+1088          Gd    Twnhs               3                  3.0
+1089          Gd   TwnhsE               4                  3.0
+1090          TA   Duplex               2                  2.0
+1091          Gd    Twnhs               3                  3.0
+1092          TA     1Fam               0                  2.0
+1093          Gd     1Fam               0                  3.0
+1094          TA     1Fam               0                  2.0
+1095          Gd     1Fam               0                  3.0
+1096          Gd     1Fam               0                  3.0
+1097          Gd   TwnhsE               4                  3.0
+1098          TA     1Fam               0                  2.0
+1099          TA     1Fam               0                  2.0
+1100          Fa     1Fam               0                  NaN
+1101          TA     1Fam               0                  2.0
+1102          TA     1Fam               0                  2.0
+1103          TA     1Fam               0                  2.0
+1104          TA   TwnhsE               4                  2.0
+1105          Gd     1Fam               0                  3.0
+1106          Gd     1Fam               0                  3.0
+1107          Gd     1Fam               0                  3.0
+1108          TA     1Fam               0                  2.0
+1109          Gd     1Fam               0                  3.0
+1110          TA     1Fam               0                  2.0
+1111          TA     1Fam               0                  2.0
+1112          TA     1Fam               0                  2.0
+1113          Gd     1Fam               0                  3.0
+1114          Gd     1Fam               0                  3.0
+1115          Ex     1Fam               0                  4.0
+1116          Gd     1Fam               0                  3.0
+1117          Gd     1Fam               0                  3.0
+1118          TA     1Fam               0                  2.0
+1119          TA     1Fam               0                  2.0
+1120          TA     1Fam               0                  2.0
+1121          Gd     1Fam               0                  3.0
+1122          TA     1Fam               0                  2.0
+1123          TA     1Fam               0                  2.0
+1124          Gd     1Fam               0                  3.0
+1125          Fa     1Fam               0                  NaN
+1126          Gd   TwnhsE               4                  3.0
+1127          Gd     1Fam               0                  3.0
+1128          Gd     1Fam               0                  3.0
+1129          TA   Duplex               2                  2.0
+1130          Gd     1Fam               0                  3.0
+1131          TA     1Fam               0                  2.0
+1132          Fa     1Fam               0                  NaN
+1133          Gd     1Fam               0                  3.0
+1134          TA     1Fam               0                  2.0
+1135          TA     1Fam               0                  2.0
+1136          TA     1Fam               0                  2.0
+1137          TA     1Fam               0                  2.0
+1138          Gd     1Fam               0                  3.0
+1139          TA     1Fam               0                  2.0
+1140          TA     1Fam               0                  2.0
+1141          Gd     1Fam               0                  3.0
+1142          Gd     1Fam               0                  3.0
+1143          TA     1Fam               0                  2.0
+1144          Fa   2fmCon               1                  NaN
+1145          TA     1Fam               0                  2.0
+1146          Gd     1Fam               0                  3.0
+1147          Fa     1Fam               0                  NaN
+1148          TA     1Fam               0                  2.0
+1149          TA     1Fam               0                  2.0
+1150          Gd     1Fam               0                  3.0
+1151          Fa     1Fam               0                  NaN
+1152          Ex     1Fam               0                  4.0
+1153          TA     1Fam               0                  2.0
+1154          Gd     1Fam               0                  3.0
+1155          Gd     1Fam               0                  3.0
+1156          Gd     1Fam               0                  3.0
+1157          Gd    Twnhs               3                  3.0
+1158          Gd     1Fam               0                  3.0
+1159          Gd     1Fam               0                  3.0
+1160          TA    Twnhs               3                  2.0
+1161          Gd     1Fam               0                  3.0
+1162          TA     1Fam               0                  2.0
+1163          TA   Duplex               2                  2.0
+1164          Gd     1Fam               0                  3.0
+1165          Gd     1Fam               0                  3.0
+1166          Gd     1Fam               0                  3.0
+1167          TA     1Fam               0                  2.0
+1168          Gd     1Fam               0                  3.0
+1169          Gd     1Fam               0                  3.0
+1170          TA     1Fam               0                  2.0
+1171          TA     1Fam               0                  2.0
+1172          Gd   TwnhsE               4                  3.0
+1173          Ex     1Fam               0                  4.0
+1174          TA     1Fam               0                  2.0
+1175          Gd     1Fam               0                  3.0
+1176          TA     1Fam               0                  2.0
+1177          TA     1Fam               0                  2.0
+1178          TA     1Fam               0                  2.0
+1179          TA     1Fam               0                  2.0
+1180          TA     1Fam               0                  2.0
+1181          Gd   TwnhsE               4                  3.0
+1182          Ex     1Fam               0                  4.0
+1183          TA     1Fam               0                  2.0
+1184          TA     1Fam               0                  2.0
+1185          TA     1Fam               0                  2.0
+1186          TA   2fmCon               1                  2.0
+1187          Gd     1Fam               0                  3.0
+1188          Gd     1Fam               0                  3.0
+1189          Gd     1Fam               0                  3.0
+1190          TA   2fmCon               1                  2.0
+1191          Gd    Twnhs               3                  3.0
+1192          Gd     1Fam               0                  3.0
+1193          TA   TwnhsE               4                  2.0
+1194          TA     1Fam               0                  2.0
+1195          Gd     1Fam               0                  3.0
+1196          Gd     1Fam               0                  3.0
+1197          TA     1Fam               0                  2.0
+1198          Gd     1Fam               0                  3.0
+1199          TA     1Fam               0                  2.0
+1200          TA     1Fam               0                  2.0
+1201          Gd     1Fam               0                  3.0
+1202          TA     1Fam               0                  2.0
+1203          Gd     1Fam               0                  3.0
+1204          TA     1Fam               0                  2.0
+1205          Gd     1Fam               0                  3.0
+1206          TA     1Fam               0                  2.0
+1207          Gd     1Fam               0                  3.0
+1208          TA     1Fam               0                  2.0
+1209          Gd     1Fam               0                  3.0
+1210          Gd     1Fam               0                  3.0
+1211          TA     1Fam               0                  2.0
+1212          TA     1Fam               0                  2.0
+1213          TA     1Fam               0                  2.0
+1214          TA     1Fam               0                  2.0
+1215          TA     1Fam               0                  2.0
+1216          TA   Duplex               2                  2.0
+1217          Gd     1Fam               0                  3.0
+1218          TA     1Fam               0                  2.0
+1219          TA    Twnhs               3                  2.0
+1220          TA     1Fam               0                  2.0
+1221          TA     1Fam               0                  2.0
+1222          TA     1Fam               0                  2.0
+1223          TA     1Fam               0                  2.0
+1224          Gd     1Fam               0                  3.0
+1225          TA     1Fam               0                  2.0
+1226          Gd     1Fam               0                  3.0
+1227          Gd     1Fam               0                  3.0
+1228          Ex   TwnhsE               4                  4.0
+1229          TA     1Fam               0                  2.0
+1230          TA   Duplex               2                  2.0
+1231          TA   Duplex               2                  2.0
+1232          TA   Duplex               2                  2.0
+1233          TA     1Fam               0                  2.0
+1234          TA     1Fam               0                  2.0
+1235          TA     1Fam               0                  2.0
+1236          Gd    Twnhs               3                  3.0
+1237          Gd     1Fam               0                  3.0
+1238          TA     1Fam               0                  2.0
+1239          Ex     1Fam               0                  4.0
+1240          Gd     1Fam               0                  3.0
+1241          Gd     1Fam               0                  3.0
+1242          Gd     1Fam               0                  3.0
+1243          Ex     1Fam               0                  4.0
+1244          Gd     1Fam               0                  3.0
+1245          TA     1Fam               0                  2.0
+1246          Gd     1Fam               0                  3.0
+1247          TA     1Fam               0                  2.0
+1248          TA     1Fam               0                  2.0
+1249          TA     1Fam               0                  2.0
+1250          Ex     1Fam               0                  4.0
+1251          Gd   TwnhsE               4                  3.0
+1252          TA     1Fam               0                  2.0
+1253          Gd     1Fam               0                  3.0
+1254          Gd     1Fam               0                  3.0
+1255          TA     1Fam               0                  2.0
+1256          Gd     1Fam               0                  3.0
+1257          TA     1Fam               0                  2.0
+1258          Gd     1Fam               0                  3.0
+1259          TA     1Fam               0                  2.0
+1260          TA     1Fam               0                  2.0
+1261          TA     1Fam               0                  2.0
+1262          TA     1Fam               0                  2.0
+1263          TA     1Fam               0                  2.0
+1264          Gd   TwnhsE               4                  3.0
+1265          Gd   TwnhsE               4                  3.0
+1266          TA   2fmCon               1                  2.0
+1267          Ex     1Fam               0                  4.0
+1268          Gd     1Fam               0                  3.0
+1269          TA     1Fam               0                  2.0
+1270          Gd     1Fam               0                  3.0
+1271          Gd     1Fam               0                  3.0
+1272          TA     1Fam               0                  2.0
+1273          Ex     1Fam               0                  4.0
+1274          TA     1Fam               0                  2.0
+1275          TA   Duplex               2                  2.0
+1276          TA     1Fam               0                  2.0
+1277          TA     1Fam               0                  2.0
+1278          Gd     1Fam               0                  3.0
+1279          TA     1Fam               0                  2.0
+1280          Gd     1Fam               0                  3.0
+1281          TA     1Fam               0                  2.0
+1282          Gd     1Fam               0                  3.0
+1283          TA   Duplex               2                  2.0
+1284          Gd     1Fam               0                  3.0
+1285          TA     1Fam               0                  2.0
+1286          TA     1Fam               0                  2.0
+1287          TA     1Fam               0                  2.0
+1288          Ex   TwnhsE               4                  4.0
+1289          Ex     1Fam               0                  4.0
+1290          TA     1Fam               0                  2.0
+1291          TA    Twnhs               3                  2.0
+1292          TA     1Fam               0                  2.0
+1293          TA     1Fam               0                  2.0
+1294          TA     1Fam               0                  2.0
+1295          TA     1Fam               0                  2.0
+1296          TA     1Fam               0                  2.0
+1297          TA   TwnhsE               4                  2.0
+1298          Ex     1Fam               0                  4.0
+1299          Gd     1Fam               0                  3.0
+1300          Gd     1Fam               0                  3.0
+1301          Gd     1Fam               0                  3.0
+1302          Gd     1Fam               0                  3.0
+1303          Gd     1Fam               0                  3.0
+1304          Gd   TwnhsE               4                  3.0
+1305          Ex     1Fam               0                  4.0
+1306          Gd   TwnhsE               4                  3.0
+1307          TA     1Fam               0                  2.0
+1308          Gd     1Fam               0                  3.0
+1309          Gd     1Fam               0                  3.0
+1310          Ex     1Fam               0                  4.0
+1311          Gd     1Fam               0                  3.0
+1312          Gd     1Fam               0                  3.0
+1313          Gd     1Fam               0                  3.0
+1314          TA     1Fam               0                  2.0
+1315          TA     1Fam               0                  2.0
+1316          Ex     1Fam               0                  4.0
+1317          Gd   TwnhsE               4                  3.0
+1318          Gd     1Fam               0                  3.0
+1319          TA     1Fam               0                  2.0
+1320          TA     1Fam               0                  2.0
+1321          TA     1Fam               0                  2.0
+1322          Gd     1Fam               0                  3.0
+1323          Fa     1Fam               0                  NaN
+1324          Gd     1Fam               0                  3.0
+1325          TA     1Fam               0                  2.0
+1326          Gd     1Fam               0                  3.0
+1327          Gd     1Fam               0                  3.0
+1328          TA     1Fam               0                  2.0
+1329          TA     1Fam               0                  2.0
+1330          Gd     1Fam               0                  3.0
+1331          TA     1Fam               0                  2.0
+1332          TA     1Fam               0                  2.0
+1333          Gd     1Fam               0                  3.0
+1334          TA   TwnhsE               4                  2.0
+1335          TA     1Fam               0                  2.0
+1336          TA   Duplex               2                  2.0
+1337          Fa     1Fam               0                  NaN
+1338          Gd     1Fam               0                  3.0
+1339          TA     1Fam               0                  2.0
+1340          TA     1Fam               0                  2.0
+1341          Gd     1Fam               0                  3.0
+1342          Gd     1Fam               0                  3.0
+1343          TA     1Fam               0                  2.0
+1344          Gd     1Fam               0                  3.0
+1345          Fa     1Fam               0                  NaN
+1346          TA     1Fam               0                  2.0
+1347          Gd     1Fam               0                  3.0
+1348          Gd     1Fam               0                  3.0
+1349          TA     1Fam               0                  2.0
+1350          TA   Duplex               2                  2.0
+1351          TA     1Fam               0                  2.0
+1352          TA     1Fam               0                  2.0
+1353          Gd     1Fam               0                  3.0
+1354          Gd     1Fam               0                  3.0
+1355          Gd     1Fam               0                  3.0
+1356          TA     1Fam               0                  2.0
+1357          TA     1Fam               0                  2.0
+1358          Gd    Twnhs               3                  3.0
+1359          Ex     1Fam               0                  4.0
+1360          TA     1Fam               0                  2.0
+1361          Gd     1Fam               0                  3.0
+1362          TA     1Fam               0                  2.0
+1363          Gd     1Fam               0                  3.0
+1364          Gd   TwnhsE               4                  3.0
+1365          Gd     1Fam               0                  3.0
+1366          Gd     1Fam               0                  3.0
+1367          TA   TwnhsE               4                  2.0
+1368          Gd   TwnhsE               4                  3.0
+1369          Gd     1Fam               0                  3.0
+1370          TA     1Fam               0                  2.0
+1371          Gd     1Fam               0                  3.0
+1372          Gd     1Fam               0                  3.0
+1373          Ex     1Fam               0                  4.0
+1374          Gd     1Fam               0                  3.0
+1375          Gd     1Fam               0                  3.0
+1376          TA     1Fam               0                  2.0
+1377          TA     1Fam               0                  2.0
+1378          TA    Twnhs               3                  2.0
+1379          Gd     1Fam               0                  3.0
+1380          TA     1Fam               0                  2.0
+1381          TA     1Fam               0                  2.0
+1382          Gd     1Fam               0                  3.0
+1383          Gd     1Fam               0                  3.0
+1384          TA     1Fam               0                  2.0
+1385          Gd     1Fam               0                  3.0
+1386          Gd     1Fam               0                  3.0
+1387          Gd     1Fam               0                  3.0
+1388          Ex     1Fam               0                  4.0
+1389          TA     1Fam               0                  2.0
+1390          Gd     1Fam               0                  3.0
+1391          TA   Duplex               2                  2.0
+1392          TA     1Fam               0                  2.0
+1393          TA   2fmCon               1                  2.0
+1394          Gd   TwnhsE               4                  3.0
+1395          Gd     1Fam               0                  3.0
+1396          TA     1Fam               0                  2.0
+1397          TA     1Fam               0                  2.0
+1398          TA     1Fam               0                  2.0
+1399          Gd     1Fam               0                  3.0
+1400          TA     1Fam               0                  2.0
+1401          TA     1Fam               0                  2.0
+1402          Gd     1Fam               0                  3.0
+1403          Gd     1Fam               0                  3.0
+1404          TA     1Fam               0                  2.0
+1405          Gd   TwnhsE               4                  3.0
+1406          TA     1Fam               0                  2.0
+1407          TA     1Fam               0                  2.0
+1408          TA     1Fam               0                  2.0
+1409          TA     1Fam               0                  2.0
+1410          Gd     1Fam               0                  3.0
+1411          TA     1Fam               0                  2.0
+1412          TA   Duplex               2                  2.0
+1413          Gd     1Fam               0                  3.0
+1414          Gd     1Fam               0                  3.0
+1415          Gd   TwnhsE               4                  3.0
+1416          TA   2fmCon               1                  2.0
+1417          Gd     1Fam               0                  3.0
+1418          TA     1Fam               0                  2.0
+1419          Gd     1Fam               0                  3.0
+1420          TA     1Fam               0                  2.0
+1421          TA   TwnhsE               4                  2.0
+1422          Gd   TwnhsE               4                  3.0
+1423          Gd     1Fam               0                  3.0
+1424          TA     1Fam               0                  2.0
+1425          Gd     1Fam               0                  3.0
+1426          Gd     1Fam               0                  3.0
+1427          TA     1Fam               0                  2.0
+1428          Gd     1Fam               0                  3.0
+1429          Gd     1Fam               0                  3.0
+1430          TA     1Fam               0                  2.0
+1431          TA   TwnhsE               4                  2.0
+1432          TA     1Fam               0                  2.0
+1433          TA     1Fam               0                  2.0
+1434          TA     1Fam               0                  2.0
+1435          Gd     1Fam               0                  3.0
+1436          TA     1Fam               0                  2.0
+1437          Ex     1Fam               0                  4.0
+1438          TA     1Fam               0                  2.0
+1439          TA     1Fam               0                  2.0
+1440          TA     1Fam               0                  2.0
+1441          Gd   TwnhsE               4                  3.0
+1442          Ex     1Fam               0                  4.0
+1443          Fa     1Fam               0                  NaN
+1444          Gd     1Fam               0                  3.0
+1445          TA     1Fam               0                  2.0
+1446          TA     1Fam               0                  2.0
+1447          Gd     1Fam               0                  3.0
+1448          TA     1Fam               0                  2.0
+1449          Ex    Twnhs               3                  4.0
+1450          TA   Duplex               2                  2.0
+1451          Ex     1Fam               0                  4.0
+1452          TA   TwnhsE               4                  2.0
+1453          TA     1Fam               0                  2.0
+1454          Gd     1Fam               0                  3.0
+1455          TA     1Fam               0                  2.0
+1456          TA     1Fam               0                  2.0
+1457          Gd     1Fam               0                  3.0
+1458          Gd     1Fam               0                  3.0
+1459          TA     1Fam               0                  2.0
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{ }{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+
+\end{Verbatim}
+\end{tcolorbox}
+
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}
